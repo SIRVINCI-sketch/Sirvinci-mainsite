@@ -1,0 +1,9 @@
+# Never upload source material, local env files or build output.
+design-sources
+.env
+.env.*
+!.env.example
+node_modules
+.next
+*.tsbuildinfo
+*.log

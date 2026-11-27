@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { site } from "@/content/site";
+import { PageIntro } from "@/components/ui";
+import { BriefForm, BriefFormFromParams } from "@/components/forms/BriefForm";
+import { JsonLd, breadcrumbSchema, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact",
+  description:
+    `Start a project with SIRVINCI Creative Studio. Tell us about your brand, digital product or website, or write to ${site.email}.`,
+});
+
+export default function ContactPage() {
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema([{ name: site.name, path: "/" }, { name: "Contact", path: "/contact" }])} />
+      <PageIntro
+        eyebrow="Contact"
+        title="Tell us what you’re trying to make possible."
+        intro="You do not need a perfect brief to begin. Share the context, the challenge, and what a good outcome would look like."
+      />
+      <div className="wrap grid gap-16 pb-28 md:pb-40 lg:grid-cols-12">
+        <section className="lg:col-span-8" aria-label="Project brief form">
+          {/* Static page: a ?need= preselection (from the Services page) is read in the browser. */}
+          <Suspense fallback={<BriefForm />}>
+            <BriefFormFromParams />
+          </Suspense>
+        </section>
+        <aside className="lg:col-span-3 lg:col-start-10">
+          <div className="lg:sticky lg:top-28">
+            <p className="label text-muted">Prefer email?</p>
+            <a href={`mailto:${site.email}`} className="mt-3 block text-[1.2rem] font-semibold tracking-[-0.02em] break-all text-navy underline-offset-4 hover:underline">
+              {site.email}
+            </a>
+            <div className="mt-12 border-t border-line pt-6">
+              <h2 className="label text-muted">What happens next</h2>
+              <ol className="mt-4 space-y-4 text-[0.98rem] leading-relaxed">
+                <li>We read every brief in full.</li>
+                <li>If the project looks like a fit, we reply to arrange a conversation.</li>
+                <li>After that conversation, we recommend a scope and send a proposal.</li>
+              </ol>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
