@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cta, navigation, site } from "@/content/site";
+import { cta, navigation, site, socialProfiles } from "@/content/site";
 import { Chevron, Diamond, cx } from "@/components/ui";
 import { setScrollLocked } from "@/components/motion/SmoothScroll";
 import logoNavy from "../../../public/brand/sirvinci-logo-navy.png";
@@ -175,6 +175,13 @@ export function Header() {
               <a href={`mailto:${site.email}`} className="mt-2 block text-[clamp(1.2rem,2.6vw,1.8rem)] font-semibold tracking-[-0.02em] text-paper hover:text-signal">
                 {site.email}
               </a>
+              {socialProfiles.map((p) => (
+                <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="mt-3 block text-[1rem] break-all text-paper/85 hover:text-signal">
+                  <span className="label mr-2 text-paper/60">{p.label}</span>
+                  {p.handle}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
             </div>
             <p className="label text-paper/60">{site.disciplines}</p>
           </div>

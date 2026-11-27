@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { cta, home, navigation, site } from "@/content/site";
+import { cta, home, navigation, site, socialProfiles } from "@/content/site";
 import { FooterCta } from "./FooterCta";
 import logoWhite from "../../../public/brand/sirvinci-logo-white.png";
 
@@ -46,6 +46,20 @@ export function Footer() {
           <div className="md:col-span-3 md:text-right">
             <p className="label text-paper/60">{site.disciplines}</p>
             <p className="mt-3 text-[0.95rem] font-semibold text-paper">{site.tagline}</p>
+            <p className="mt-3 text-[0.95rem] text-paper/70">{site.location.label}</p>
+            {socialProfiles.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 md:justify-end">
+                {socialProfiles.map((p) => (
+                  <li key={p.url}>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-[0.95rem] break-all text-paper/85 transition-colors hover:text-signal">
+                      <span className="label mr-2 text-paper/60">{p.label}</span>
+                      {p.handle}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
         <p className="label mt-14 text-paper/50">© {year} {site.name}. All rights reserved.</p>

@@ -69,6 +69,12 @@ export function organizationSchema() {
     slogan: site.tagline,
     description: site.description,
     knowsAbout: services.map((s) => s.title),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.location.locality,
+      addressRegion: site.location.region,
+      addressCountry: site.location.country,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "new projects",
