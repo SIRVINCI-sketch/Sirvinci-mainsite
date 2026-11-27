@@ -10,7 +10,7 @@ import { JsonLd, organizationSchema, pageMetadata, websiteSchema } from "@/lib/s
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: `${site.name} | ${site.tagline}`,
+  title: `${site.name} | ${site.searchTitle}`,
   absoluteTitle: true,
   description: site.description,
 });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { createElement } from "react";
-import { site } from "@/content/site";
+import { services, site, socialProfiles } from "@/content/site";
 
 /* ===========================================================================
    SEO helpers: one place for page metadata and structured data.
@@ -64,9 +64,41 @@ export function organizationSchema() {
     name: site.name,
     url: site.url,
     logo: absoluteUrl("/brand/sirvinci-logo-navy.png"),
+    image: absoluteUrl("/opengraph-image"),
     email: site.email,
     slogan: site.tagline,
     description: site.description,
+    knowsAbout: services.map((s) => s.title),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "new projects",
+      email: site.email,
+      url: absoluteUrl("/contact"),
+      availableLanguage: "English",
+    },
+    ...(socialProfiles.length ? { sameAs: socialProfiles.map((p) => p.url) } : {}),
+  };
+}
+
+/** The studio's services, each linked to the organisation that provides them. */
+export function servicesSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${site.name} services`,
+    itemListElement: services.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        "@id": `${site.url}/services#${s.id}`,
+        name: s.title,
+        serviceType: s.title,
+        description: s.description,
+        provider: { "@id": ORG_ID },
+        url: absoluteUrl(`/services#${s.id}`),
+      },
+    })),
   };
 }
 

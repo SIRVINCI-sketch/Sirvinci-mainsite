@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { services, site } from "@/content/site";
 import { PageIntro, TextLink } from "@/components/ui";
-import { JsonLd, breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbSchema, pageMetadata, servicesSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbSchema([{ name: site.name, path: "/" }, { name: "Services", path: "/services" }])} />
+      <JsonLd data={[breadcrumbSchema([{ name: site.name, path: "/" }, { name: "Services", path: "/services" }]), servicesSchema()]} />
       <PageIntro
         eyebrow="Capabilities"
         title="Services."

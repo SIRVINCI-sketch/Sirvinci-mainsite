@@ -13,7 +13,16 @@ export const site = {
   description:
     "An independent creative studio working across brand identity, UI/UX and digital product design, and websites. Ideas, executed.",
   summary: "A creative studio for brands, products, and experiences with something to say.",
+  /** What the studio does, in the words people search with. Used in the homepage title. */
+  searchTitle: "Brand Identity, UI/UX & Web Design",
 } as const;
+
+/**
+ * The studio's official social profiles. Each URL is added to the structured
+ * data (schema.org `sameAs`), which helps search engines connect the profiles
+ * to this website. Only add profiles the studio actually runs.
+ */
+export const socialProfiles: { label: string; url: string }[] = [];
 
 export const navigation = [
   { label: "Work", href: "/work" },
